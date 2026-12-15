@@ -10,6 +10,17 @@ It's free, needs no sign-up, and works offline. **Nothing you type leaves your d
 
 Part of [Small Business Kit](https://github.com/Swethasubbs-creator/small-business-kit), free open source tools for small businesses anywhere.
 
+## Who it's for
+
+Small teams, from one person to a few dozen, that already use AI chatbots and want simple rules without hiring a security team: shops, clinics' front desks, agencies, trades, nonprofits and offices.
+
+## Quick start
+
+1. Open the kit in any modern browser. It has three tabs.
+2. **Hide private details:** paste text into **Text to clean up** and press **Hide private details**. Copy the **Safer text to paste** into your AI tool. Paste the AI's reply back and press **Put details back**.
+3. **AI policy:** answer the short questions (which tools, good uses, what never goes in, what a person always checks), then **Copy as text** or **Print or save PDF**.
+4. **Check a tool:** press **Check a new tool**, answer nine questions about the tool, and save the verdict. Your checked tools stay listed under **Tools you've checked**.
+
 ## Two things to know
 
 - **Check before pasting.** The redactor catches common patterns, not everything. A name inside a business name ("Chen's Hardware"), a nickname or an unusual detail can slip through. Read the result before you paste it.
@@ -76,6 +87,27 @@ src/app.js            the page wiring
 sw.js                 offline support
 tests/                node:test tests
 ```
+
+## Common questions
+
+**Does the redactor send my text anywhere?** No. The page's security policy blocks every network request, so it can't. It runs entirely in your browser.
+
+**Will it catch everything?** No. It catches common patterns and any names or words you list. Unusual details can slip through, so read the safer text before you paste it.
+
+**Can I edit the policy after I make it?** Yes. Your answers are saved in this browser, so you can come back and change them. Copy or print it again after a change.
+
+**Is the tool check a security audit?** No. It's nine plain questions that most vendors answer on their own websites. It helps you spot the tools that need a closer look.
+
+**Does it use AI?** No. Nothing in the kit calls an AI service.
+
+## Roadmap
+
+Ideas, not promises:
+
+- Translations
+- More detail types for the redactor, with tests for each
+- Policy templates for common kinds of business
+- Export and import of a team's checked-tool list
 
 ## Good first issues
 
