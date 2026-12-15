@@ -105,3 +105,8 @@ Customer Service will follow up. I'm not sure the refund went through.`;
   }
   assert.equal(R.restore(out.text, out.mapping), text, 'putting details back gives the original');
 });
+
+test('plumber: "Hi, I\'m Dana Lee" hides the whole name and keeps "I\'m"', () => {
+  const out = R.redact("Hi, I'm Dana Lee from Rivera Plumbing. Hello, my name is Sam Patel.", {});
+  assert.equal(out.text, "Hi, I'm [NAME 1] from Rivera Plumbing. Hello, my name is [NAME 2].");
+});

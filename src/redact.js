@@ -96,7 +96,8 @@
   const NAME_WORD = "[A-Z][a-zA-Z'\\u00C0-\\u017F-]+";
   const NOT_NAMES = new Set(['The', 'This', 'That', 'Team', 'All', 'There', 'Everyone', 'Sir', 'Madam', 'Customer', 'Client',
     'Support', 'Thanks', 'Thank', 'Hello', 'Hi', 'Dear', 'Good', 'Morning', 'Afternoon', 'Evening', 'Regards', 'Best', 'Kind',
-    'Not', 'Sorry', 'Glad', 'Here', 'Back', 'Just', 'Also', 'Me', 'Service', 'Services', 'Care', 'Success', 'Experience', 'Feedback', 'Relations', 'Account', 'Accounts', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday', 'Yes', 'No', 'Please', 'Again', 'Folks']);
+    'Not', 'Sorry', 'Glad', 'Here', 'Back', 'Just', 'Also', 'Me', 'Service', 'Services', 'Care', 'Success', 'Experience', 'Feedback', 'Relations', 'Account', 'Accounts', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday', 'Yes', 'No', 'Please', 'Again', 'Folks',
+    'I', "I'm", "I've", "I'll", "I'd", 'It', "It's", 'We', "We're", "We've", 'My', 'Our', 'You', 'Your']);
 
   const DETECTORS = {
     email: (t) => scan(t, /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/g, 'email'),
