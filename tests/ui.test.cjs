@@ -119,6 +119,8 @@ test('policy updates as you type, copies as text and prints', { skip: SKIP }, as
 test('checking a tool gives a verdict, saves it and feeds the policy', { skip: SKIP }, async () => {
   const { $, $$, set, fire, tickBox, click, local } = await openPage();
   click($('#tab-tools'));
+  assert.match($('#tVerdict').textContent, /questions left/);
+  assert.doesNotMatch($('#tVerdict').textContent, /null|undefined/, 'no stray words before any answer');
   set($('#tName'), 'Team Chatbot');
   $$('#tQuestions input[value="yes"]').forEach((r) => tickBox(r, true));
   assert.match($('#tVerdict').textContent, /OK for work/);

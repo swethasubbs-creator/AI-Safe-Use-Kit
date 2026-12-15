@@ -275,7 +275,7 @@
     $('#tVerdict').replaceChildren(
       h('strong', { text: v.title }),
       h('p', { text: v.advice }),
-      v.todo.length ? h('div', null, h('p', { class: 'kit-hint', text: 'Find out:' }), h('ul', null, v.todo.map((t) => h('li', { text: t })))) : null,
+      v.todo.length ? h('div', null, h('p', { class: 'kit-hint', text: 'Find out:' }), h('ul', null, v.todo.map((t) => h('li', { text: t })))) : '',
     );
   }
 
