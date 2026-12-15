@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AI Safe-Use Kit · Free AI Policy Template, AI Tool Checklist and Redactor · Small Business Kit</title>
+  <meta name="description" content="Free AI use policy builder, AI tool vetting checklist and a redactor that hides names, emails, card numbers and other private details before you paste into ChatGPT, Claude or Gemini. Runs in your browser, no sign-up.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; img-src 'self' file: data:; style-src 'self' file:; script-src 'self' file:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="canonical" href="https://swethasubbs-creator.github.io/ai-safe-use-kit/">
+  <meta name="theme-color" content="#0f6b5f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="AI Safe-Use">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Small Business Kit">
+  <meta property="og:title" content="AI Safe-Use Kit · use AI at work without leaking private details">
+  <meta property="og:description" content="Write a one-page AI policy, check an AI tool before your team uses it, and hide private details before you paste. Free, no sign-up, runs in your browser.">
+  <meta property="og:url" content="https://swethasubbs-creator.github.io/ai-safe-use-kit/">
+  <meta property="og:image" content="https://swethasubbs-creator.github.io/ai-safe-use-kit/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "AI Safe-Use Kit",
+    "url": "https://swethasubbs-creator.github.io/ai-safe-use-kit/",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any (runs in the browser)",
+    "browserRequirements": "Requires a modern web browser",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Free AI acceptable use policy template, AI tool vetting checklist, and an in-browser redactor that removes private details before text is pasted into an AI chatbot. For small businesses. No sign-up, works offline.",
+    "isPartOf": { "@type": "WebSite", "name": "Small Business Kit", "url": "https://swethasubbs-creator.github.io/small-business-kit/" },
+    "license": "https://opensource.org/licenses/MIT"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "Does the redactor send my text anywhere?", "acceptedAnswer": { "@type": "Answer", "text": "No. It runs entirely in your browser and the page is not allowed to make network requests. What you paste is never saved." } },
+      { "@type": "Question", "name": "Does it catch every private detail?", "acceptedAnswer": { "@type": "Answer", "text": "No tool does. It catches common patterns such as emails, phone numbers, card numbers, ID numbers, addresses and names you list. Always read the result before you paste it into an AI tool." } },
+      { "@type": "Question", "name": "Is the AI policy legal advice?", "acceptedAnswer": { "@type": "Answer", "text": "No. It is a plain-language starting point for a small team. If you work in a regulated field, have it reviewed by someone who knows your rules." } }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="assets/kit.css">
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+  <a class="kit-skip" href="#app">Skip to the tool</a>
+
+  <header class="kit-header kit-no-print">
+    <a class="kit-brand" href="https://swethasubbs-creator.github.io/small-business-kit/" aria-label="Small Business Kit, all tools">
+      <span class="kit-brand-mark" aria-hidden="true">SB</span>
+      <span>
+        <span class="kit-brand-kit">Small Business Kit</span><br>
+        <span class="kit-brand-tool">AI Safe-Use Kit</span>
+      </span>
+    </a>
+  </header>
+
+  <div class="app-intro kit-no-print">
+    <h1>Use AI at work without leaking what's private</h1>
+    <p>Three small tools: hide private details before you paste, write a one-page AI policy for your team, and check an AI tool before anyone uses it. Everything runs in your browser. Nothing you type is sent anywhere.</p>
+  </div>
+
+  <main class="kit-main app" id="app">
+    <nav class="app-tabs kit-no-print" role="tablist" aria-label="Tools">
+      <button type="button" role="tab" id="tab-redact" aria-controls="panel-redact" aria-selected="true" data-tab="redact">Hide private details</button>
+      <button type="button" role="tab" id="tab-policy" aria-controls="panel-policy" aria-selected="false" tabindex="-1" data-tab="policy">AI policy</button>
+      <button type="button" role="tab" id="tab-tools" aria-controls="panel-tools" aria-selected="false" tabindex="-1" data-tab="tools">Check a tool</button>
+    </nav>
+
+    <!-- 1. Redactor -->
+    <section id="panel-redact" role="tabpanel" aria-labelledby="tab-redact" class="app-panel kit-no-print">
+      <p class="kit-notice app-check" id="checkNotice"><strong>Check before pasting.</strong> This catches common private details, not every one. Read the result yourself before you paste it into ChatGPT, Claude, Gemini or any other AI tool.</p>
+
+      <div class="app-two">
+        <div class="kit-field">
+          <label for="rdInput">Text to clean up</label>
+          <textarea id="rdInput" class="kit-textarea app-big" rows="12" placeholder="Paste an email, a message or notes here. It stays on this device and is not saved."></textarea>
+          <div class="kit-toolbar">
+            <button type="button" class="kit-btn kit-btn--primary" data-action="redact">Hide private details</button>
+            <button type="button" class="kit-btn kit-btn--ghost" data-action="clear">Clear</button>
+          </div>
+        </div>
+        <div class="kit-field">
+          <label for="rdOutput">Safer text to paste</label>
+          <textarea id="rdOutput" class="kit-textarea app-big" rows="12" readonly placeholder="The cleaned text appears here."></textarea>
+          <div class="kit-toolbar">
+            <button type="button" class="kit-btn" data-action="copy-output" id="copyOutput" disabled>Copy</button>
+            <span class="kit-hint" id="rdSummary" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+
+      <section class="kit-card app-found" id="foundCard" aria-labelledby="foundTitle" hidden>
+        <h2 id="foundTitle" class="kit-section-title">What was hidden</h2>
+        <p class="kit-hint">Only on this screen. Each value keeps the same placeholder, so the AI can still follow who is who.</p>
+        <table class="kit-table app-found-table">
+          <thead><tr><th scope="col">Placeholder</th><th scope="col">Was</th><th scope="col">Kind</th></tr></thead>
+          <tbody id="foundBody"></tbody>
+        </table>
+      </section>
+
+      <details class="kit-card app-options" id="rdOptions">
+        <summary>What to hide</summary>
+        <div class="kit-grid">
+          <div class="kit-field">
+            <label for="rdNames">Names to always hide, one per line</label>
+            <textarea id="rdNames" class="kit-textarea" rows="4" placeholder="Customers, staff, suppliers, your business"></textarea>
+          </div>
+          <div class="kit-field">
+            <label for="rdWords">Other words to hide, one per line</label>
+            <textarea id="rdWords" class="kit-textarea" rows="4" placeholder="Project names, product codes, a street"></textarea>
+          </div>
+          <label class="kit-check app-span-2"><input type="checkbox" id="rdGuess"> Also guess names, for example after "Hi", "Dear", "Name:" or a sign-off</label>
+          <label class="kit-check app-span-2"><input type="checkbox" id="rdRemember"> Remember these names and words in this browser</label>
+          <fieldset class="app-span-2 app-kinds">
+            <legend>Kinds of detail</legend>
+            <div id="rdKinds" class="app-kind-list"></div>
+          </fieldset>
+        </div>
+      </details>
+
+      <details class="kit-card app-restore">
+        <summary>Put the real details back into the AI's answer</summary>
+        <p class="kit-hint">Paste the AI's reply. Placeholders like [NAME 1] are swapped back, on this device only. This works until you clear or reload the page.</p>
+        <div class="kit-field">
+          <label for="rsInput">The AI's reply</label>
+          <textarea id="rsInput" class="kit-textarea" rows="6"></textarea>
+        </div>
+        <div class="kit-toolbar">
+          <button type="button" class="kit-btn" data-action="restore">Put details back</button>
+        </div>
+        <div class="kit-field">
+          <label for="rsOutput">Reply with real details</label>
+          <textarea id="rsOutput" class="kit-textarea" rows="6" readonly></textarea>
+        </div>
+        <div class="kit-toolbar">
+          <button type="button" class="kit-btn" data-action="copy-restored" id="copyRestored" disabled>Copy</button>
+          <span class="kit-hint" id="rsNote" role="status"></span>
+        </div>
+      </details>
+    </section>
+
+    <!-- 2. Policy -->
+    <section id="panel-policy" role="tabpanel" aria-labelledby="tab-policy" class="app-panel" hidden>
+      <p class="kit-notice kit-no-print">This is a plain-language starting point for a small team. <strong>It is not legal advice.</strong> If you work in a regulated field such as health, finance or law, have it checked by someone who knows your rules.</p>
+      <div class="app-policy">
+        <form id="policyForm" class="app-policy-form kit-no-print" novalidate>
+          <div class="kit-field"><label for="pBusiness">Business name</label><input id="pBusiness" name="business" class="kit-input" autocomplete="organization"></div>
+          <div class="kit-field"><label for="pContact">Who to ask about AI</label><input id="pContact" name="contact" class="kit-input" placeholder="For example: Priya, or the manager on shift"></div>
+          <div class="kit-field"><label for="pTools">AI tools you use, one per line</label><textarea id="pTools" name="tools" class="kit-textarea" rows="3" placeholder="Leave blank to use the tools you marked OK under Check a tool"></textarea></div>
+          <fieldset><legend>Good uses</legend><div id="pUses" class="app-checks"></div></fieldset>
+          <fieldset><legend>Never put these into an AI tool</legend><div id="pNever" class="app-checks"></div></fieldset>
+          <fieldset><legend>Always check</legend><div id="pChecks" class="app-checks"></div></fieldset>
+          <fieldset><legend>Accounts and settings</legend>
+            <div class="app-checks">
+              <label class="kit-check"><input type="checkbox" name="businessAccounts"> Use business accounts, not personal ones</label>
+              <label class="kit-check"><input type="checkbox" name="trainingOff"> Turn off training on what we type</label>
+              <label class="kit-check"><input type="checkbox" name="redactor"> Point people to the redactor</label>
+            </div>
+          </fieldset>
+          <div class="kit-field"><label for="pDisclose">Telling customers when AI helped</label>
+            <select id="pDisclose" name="disclose" class="kit-select">
+              <option value="when-asked">Tell them honestly if they ask</option>
+              <option value="always">Always say when AI wrote most of something they see</option>
+              <option value="no-rule">No rule for now</option>
+            </select>
+          </div>
+          <div class="kit-field"><label for="pReview">Look at this again in</label>
+            <select id="pReview" name="reviewMonths" class="kit-select">
+              <option value="3">3 months</option>
+              <option value="6">6 months</option>
+              <option value="12">12 months</option>
+            </select>
+          </div>
+          <div class="kit-field"><label for="pExtra">Anything else</label><textarea id="pExtra" name="extra" class="kit-textarea" rows="3"></textarea></div>
+        </form>
+
+        <div class="app-policy-out">
+          <div class="kit-toolbar kit-no-print">
+            <button type="button" class="kit-btn kit-btn--primary" data-action="copy-policy">Copy as text</button>
+            <button type="button" class="kit-btn" data-action="print-policy">Print or save PDF</button>
+          </div>
+          <article id="policyDoc" class="kit-card app-policy-doc" aria-live="polite"></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Tool checklist -->
+    <section id="panel-tools" role="tabpanel" aria-labelledby="tab-tools" class="app-panel kit-no-print" hidden>
+      <div class="app-tools">
+        <aside class="app-tool-list" aria-labelledby="toolsTitle">
+          <h2 id="toolsTitle" class="kit-section-title">Tools you've checked</h2>
+          <ul id="toolList" class="app-list"></ul>
+          <p class="kit-hint" id="toolEmpty">None yet. Check the AI tools your team already uses first.</p>
+          <button type="button" class="kit-btn kit-btn--primary" data-action="new-tool">Check a new tool</button>
+        </aside>
+
+        <form id="toolForm" class="kit-card app-tool-form" novalidate>
+          <div class="kit-field"><label for="tName">Tool name</label><input id="tName" name="name" class="kit-input" placeholder="For example: the chatbot your team uses"></div>
+          <p class="kit-hint">Look in the tool's settings, privacy policy and terms. "Not sure" is a fine answer: it tells you what to find out.</p>
+          <ol id="tQuestions" class="app-questions"></ol>
+          <div id="tVerdict" class="app-verdict" aria-live="polite"></div>
+          <div class="kit-field"><label for="tNotes">Notes</label><textarea id="tNotes" name="notes" class="kit-textarea" rows="3" placeholder="Where you found the answers, which plan you're on"></textarea></div>
+          <div class="kit-toolbar">
+            <button type="submit" class="kit-btn kit-btn--primary">Save</button>
+            <button type="button" class="kit-btn kit-btn--ghost kit-btn--danger" data-action="delete-tool" id="deleteTool" hidden>Delete</button>
+          </div>
+          <p class="kit-hint">This checklist is a guide, not a security audit or legal advice.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="app-about kit-no-print" aria-labelledby="aboutTitle">
+      <h2 id="aboutTitle" class="kit-section-title">Good to know</h2>
+      <details><summary>Does the redactor send my text anywhere?</summary><p>No. It runs in your browser, and the page is set up so it can't make network requests at all. What you paste is never saved, not even in this browser.</p></details>
+      <details><summary>Does it catch everything?</summary><p>No tool does. It looks for emails, phone numbers, card and bank numbers, ID numbers, addresses, dates of birth, passwords and keys, names you list and likely names. A name inside a business name, a nickname or an unusual detail can slip through, so read the result before you paste it.</p></details>
+      <details><summary>What is saved?</summary><p>Your policy answers, your tool checklist and, if you choose, the names and words to hide. They stay in this browser only. Clearing your browser data removes them.</p></details>
+      <details><summary>Is the policy legal advice?</summary><p>No. It's a plain starting point you can share with your team in five minutes. If your field has its own rules, have it checked.</p></details>
+    </section>
+  </main>
+
+  <footer class="kit-footer kit-no-print">
+    Part of <a href="https://swethasubbs-creator.github.io/small-business-kit/">Small Business Kit</a>, free open source tools for small businesses.
+    Nothing you type leaves this device.
+    <a href="https://github.com/Swethasubbs-creator/ai-safe-use-kit">Source code</a>
+  </footer>
+
+  <div class="kit-toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="src/redact.js"></script>
+  <script src="src/policy.js"></script>
+  <script src="src/store.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>

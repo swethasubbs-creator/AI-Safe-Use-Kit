@@ -1,0 +1,17 @@
+{
+  "name": "AI Safe-Use Kit",
+  "short_name": "AI Safe-Use",
+  "description": "Hide private details before you paste into AI, write a one-page AI policy, and check AI tools. Free, no sign-up, runs in your browser.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f7f5",
+  "theme_color": "#0f6b5f",
+  "categories": ["business", "productivity", "security"],
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
