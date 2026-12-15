@@ -88,6 +88,13 @@
   const pick = (list, chosen) => list.filter((x) => chosen.includes(x.id)).map((x) => x.label);
   const toolLines = (tools) => String(tools || '').split(/[\n,;]+/).map((t) => t.trim()).filter(Boolean);
 
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  /** 2027-06-15 -> June 15, 2027, so a printed policy reads plainly. */
+  function longDate(iso) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+    return m ? `${MONTHS[Number(m[2]) - 1]} ${Number(m[3])}, ${m[1]}` : String(iso || '');
+  }
+
   function addMonths(iso, n) {
     const [y, m, d] = iso.split('-').map(Number);
     const dt = new Date(Date.UTC(y, m - 1 + n, Math.min(d, 28)));
@@ -157,7 +164,7 @@
     const months = Number(a.reviewMonths);
     sections.push({
       heading: 'Review',
-      text: `Written on ${todayIso}. We look at this again by ${addMonths(todayIso, months)}, or sooner if we start using a new tool.`,
+      text: `Written on ${longDate(todayIso)}. We look at this again by ${longDate(addMonths(todayIso, months))}, or sooner if we start using a new tool.`,
     });
 
     return { title: `How we use AI at ${a.business.trim() || 'work'}`, sections, note: 'A starting point written with the AI Safe-Use Kit. It is not legal advice.' };

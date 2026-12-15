@@ -12,7 +12,7 @@ test('a policy from the defaults reads as a complete page', () => {
   }
   assert.match(text, /- ChatGPT Team\n- Claude\n/);
   assert.match(text, /ask Priya first/);
-  assert.match(text, /look at this again by 2027-06-15/);
+  assert.match(text, /look at this again by June 15, 2027/);
   assert.match(text, /not legal advice/);
 });
 
@@ -25,7 +25,7 @@ test('choices change the page', () => {
   assert.doesNotMatch(text, /redactor/);
   assert.doesNotMatch(text, /learn from what we type/);
   assert.match(text, /We tell customers when/);
-  assert.match(text, /by 2027-03-15/);
+  assert.match(text, /by March 15, 2027/);
   assert.match(p.title, /at work$/);
 });
 

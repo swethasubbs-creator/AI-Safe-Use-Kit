@@ -96,7 +96,7 @@
   const NAME_WORD = "[A-Z][a-zA-Z'\\u00C0-\\u017F-]+";
   const NOT_NAMES = new Set(['The', 'This', 'That', 'Team', 'All', 'There', 'Everyone', 'Sir', 'Madam', 'Customer', 'Client',
     'Support', 'Thanks', 'Thank', 'Hello', 'Hi', 'Dear', 'Good', 'Morning', 'Afternoon', 'Evening', 'Regards', 'Best', 'Kind',
-    'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday', 'Yes', 'No', 'Please', 'Again', 'Folks']);
+    'Not', 'Sorry', 'Glad', 'Here', 'Back', 'Just', 'Also', 'Me', 'Service', 'Services', 'Care', 'Success', 'Experience', 'Feedback', 'Relations', 'Account', 'Accounts', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday', 'Yes', 'No', 'Please', 'Again', 'Folks']);
 
   const DETECTORS = {
     email: (t) => scan(t, /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/g, 'email'),
@@ -104,8 +104,10 @@
     secret: (t) => [
       // "password: hunter2", "API key = abc..." and the like: hide the value.
       ...scan(t, /\b(?:password|passcode|passwd|pwd|pin|api[ _-]?key|secret|token|access[ _-]?key|private[ _-]?key)\b\s*(?:is|:|=)\s*["']?(\S{4,})/gi, 'secret', null, 1),
+      // "login is admin / hunter2", "log-in: admin/hunter2": hide the pair.
+      ...scan(t, /\b(?:login|log-?in|sign-?in|credentials)\b(?:\s+details)?\s*(?:is|are|:|=)\s*["']?(\S+(?:\s*\/\s*\S{3,})?)/gi, 'secret', (v) => v.length >= 4, 1),
       // Well-known key shapes, even without a label.
-      ...scan(t, /\b(?:sk-[A-Za-z0-9_-]{16,}|sk_(?:live|test)_[A-Za-z0-9]{16,}|ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|AKIA[0-9A-Z]{16}|xox[abposr]-[A-Za-z0-9-]{10,}|AIza[0-9A-Za-z_-]{30,})\b/g, 'secret'),
+      ...scan(t, /\b(?:sk-[A-Za-z0-9_-]{16,}|sk_(?:live|test)_[A-Za-z0-9]{16,}|ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|AKIA[0-9A-Z]{16}|xox[abposr]-[A-Za-z0-9-]{10,}|AIza[0-9A-Za-z_-]{30,}|sq0(?:atp|csp)-[A-Za-z0-9_-]{16,}|EAAA[A-Za-z0-9_-]{40,}|shp(?:at|ss|ca|pa)_[A-Fa-f0-9]{24,}|rk_(?:live|test)_[A-Za-z0-9]{16,})\b/g, 'secret'),
     ],
 
     iban: (t) => scan(t, /\b[A-Z]{2}\d{2}(?:[ ]?[A-Z0-9]{4}){2,7}(?:[ ]?[A-Z0-9]{1,4})?\b/g, 'iban', ibanValid),
@@ -130,7 +132,7 @@
       ...scan(t, /\b(?:account|acct|a\/c|routing|transit|sort code|BSB|ABA|institution)(?:\s*(?:number|no\.?|#))?\s*[:#]?\s*(\d[\d -]{3,22}\d)/gi, 'account', null, 1),
     ],
 
-    dob: (t) => scan(t, /\b(?:DOB|D\.O\.B\.?|date of birth|birth ?date|born(?: on)?)\b\s*[:,]?\s*((?:\d{1,4}[/.-]\d{1,2}[/.-]\d{1,4})|(?:[A-Z][a-z]{2,8}\.? \d{1,2},? \d{4})|(?:\d{1,2} [A-Z][a-z]{2,8}\.? \d{4}))/gi, 'dob', null, 1),
+    dob: (t) => scan(t, /\b(?:DOB|D\.O\.B\.?|date of birth|birth ?date|birthday|b-?day|born(?: on)?)\b\s*[:,]?\s*((?:\d{1,4}[/.-]\d{1,2}[/.-]\d{1,4})|(?:[A-Z][a-z]{2,8}\.? \d{1,2},? \d{4})|(?:\d{1,2} [A-Z][a-z]{2,8}\.? \d{4}))/gi, 'dob', null, 1),
 
     ip: (t) => scan(t, /\b(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)\b/g, 'ip'),
 
@@ -165,6 +167,10 @@
       const pushName = (re) => scan(t, re, 'name', (v) => !NOT_NAMES.has(v.split(/\s+/)[0]), 1).forEach((m) => out.push(m));
       pushName(new RegExp(`\\b(?:${TITLES})\\.?\\s+(${NAME_WORD}(?:\\s+${NAME_WORD})?)`, 'g'));
       pushName(new RegExp(`(?:^|[\\n.!?]\\s*)(?:Hi|Hello|Hey|Dear|Thanks|Thank you)\\s*,?\\s+(${NAME_WORD}(?:\\s+${NAME_WORD})?)`, 'g'));
+      // "I'm Priya Shah", "my name is Priya", "this is Priya Shah".
+      pushName(new RegExp(`\\b(?:I'm|I am|[Mm]y name is|[Tt]his is|[Ii]t's)\\s+(${NAME_WORD}(?:\\s+${NAME_WORD})?)`, 'g'));
+      // A role followed by a full name: "Customer Mark O'Brien", "barista Anne-Marie Dubois".
+      pushName(new RegExp(`\\b(?:[Cc]ustomer|[Cc]lient|[Gg]uest|[Pp]atient|[Ee]mployee|[Ss]taff(?: member)?|[Bb]arista|[Ss]erver|[Cc]ook|[Cc]hef|[Mm]anager|[Tt]enant|[Ss]tylist|[Tt]echnician|[Cc]ontractor)\\s+(${NAME_WORD}\\s+${NAME_WORD})`, 'g'));
       pushName(new RegExp(`\\b(?:[Nn]ame|[Cc]ustomer|[Cc]lient|[Pp]atient|[Ee]mployee|[Tt]enant|[Cc]ontact)\\s*:\\s*(${NAME_WORD}(?:\\s+${NAME_WORD}){0,2})`, 'g'));
       // A sign-off line followed by a name on the next line.
       pushName(new RegExp(`(?:Regards|Thanks|Thank you|Cheers|Best|Sincerely|Warmly),?\\s*\\n\\s*(${NAME_WORD}(?:\\s+${NAME_WORD})?)`, 'g'));

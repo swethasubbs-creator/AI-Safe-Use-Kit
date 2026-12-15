@@ -85,3 +85,23 @@ test('plain text with nothing personal comes back unchanged', () => {
   assert.equal(r.text, t);
   assert.deepEqual(r.found, []);
 });
+
+test('cafe owner: a real complaint email with staff and customer details comes out clean', () => {
+  // A made-up token, built at run time so GitHub's secret scanning doesn't
+  // mistake the test file for a leaked key.
+  const fakeSquareToken = ['sq0', 'atp-', 'abcDEF1234567890xyzABC'].join('');
+  const text = `Hi, I'm Priya Shah from Bean There Cafe, 214 Queen St W, Toronto ON M5V 2A1.
+Customer Mark O'Brien (mark.obrien@example.com, 416-555-0199) says we overcharged his Visa 4111 1111 1111 1111.
+Our POS login is admin / Sunrise2026! and the Square token is ${fakeSquareToken}.
+Staff SIN: 130 692 544. Jamie's birthday 1998-04-12.
+Barista Anne-Marie Dubois works Tuesdays. Order #48213 for 12 lattes, total $64.80.
+Customer Service will follow up. I'm not sure the refund went through.`;
+  const out = R.redact(text, {});
+  for (const secret of ['Priya Shah', "Mark O'Brien", 'Sunrise2026', 'sq0atp', '130 692 544', '1998-04-12', 'Anne-Marie Dubois', '4111', 'M5V 2A1']) {
+    assert.ok(!out.text.includes(secret), `${secret} should be hidden`);
+  }
+  for (const kept of ['Bean There Cafe', 'Order #48213', '$64.80', 'Customer Service will follow up', "I'm not sure"]) {
+    assert.ok(out.text.includes(kept), `${kept} should stay`);
+  }
+  assert.equal(R.restore(out.text, out.mapping), text, 'putting details back gives the original');
+});
